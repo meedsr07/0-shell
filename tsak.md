@@ -173,3 +173,32 @@ At the end, Developer 2 should deliver a working implementation of:
 - Proper error handling and file descriptor management.
 
 **Important:** Agree on the shared data structures with Developer 1 before integrating your implementation. You can develop and test your pipeline and redirection logic independently using test commands and predefined command structures.
+
+
+
+
+أنصحك باتباع هذا الترتيب:
+1. فهم File Descriptors
+   
+   افهم stdin = 0 وstdout = 1 وstderr = 2، وتعلم open() وdup2() وclose().
+2. Input Redirection
+   
+   نفذ cat < file.txt.
+3. Output Redirection
+   
+   نفذ echo Hello > file.txt.
+4. Append Redirection
+   
+   نفذ echo World >> file.txt.
+5. Pipeline بسيطة
+   
+   نفذ ls | cat.
+6. Pipeline متعددة
+   
+   نفذ ls | cat | wc -l.
+7. Signals
+   
+   تعامل مع Ctrl+C باستعمال SIGINT.
+8. الاختبارات
+   
+   اختبر الأخطاء، وتأكد من عدم وجود عمليات معلقة أو Zombie Processes.
