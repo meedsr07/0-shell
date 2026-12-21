@@ -1,0 +1,1 @@
+/home/abouzerd/Desktop/0-shell/shell/target/debug/0-shell: /home/abouzerd/Desktop/0-shell/shell/src/exec.rs /home/abouzerd/Desktop/0-shell/shell/src/main.rs /home/abouzerd/Desktop/0-shell/shell/src/parser.rs

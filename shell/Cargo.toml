@@ -1,6 +1,15 @@
 [package]
+# Cargo package names cannot start with a digit; the binary is named `0-shell` below.
 name = "shell"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+# `nix::unistd` is an always-available module, not a Cargo feature.
+nix = { version = "0.30", features = ["process", "signal", "fs"] }
+
+[[bin]]
+name = "0-shell"
+path = "src/main.rs"
+
+# Binaries in src/bin/ (ls, echo, pwd) are auto-discovered by Cargo.
