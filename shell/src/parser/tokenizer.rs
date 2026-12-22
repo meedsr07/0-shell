@@ -1,3 +1,4 @@
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Token {
     Word(String),
@@ -11,17 +12,26 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
     let mut tokens = Vec::new();
     let mut word = String::new();
     let mut chars = input.chars().peekable();
+    let mut quote = None;
 
-    while let Some(c) = chars.next() {
+    for c in input.chars() {
         match c {
-            ' ' | '\t' | '\n' => {
+            ' ' | '\t' | '\n' if quote.is_none() => {
                 if !word.is_empty() {
                     tokens.push(Token::Word(word.clone()));
                     word.clear();
                 }
             }
 
-            '|' | '<' | '>' => {
+            '\'' | '"' if quote.is_none() => {
+                quote = Some(c);
+            }
+
+            '\'' | '"' if quote == Some(c) => {
+                quote = None;
+            }
+
+            '|' | '<' | '>' if quote.is_none() => {
                 if !word.is_empty() {
                     tokens.push(Token::Word(word.clone()));
                     word.clear();
@@ -32,7 +42,6 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
                     '<' => tokens.push(Token::InputRedirect),
                     '>' => {
                         if chars.peek() == Some(&'>') {
-                            chars.next();
                             tokens.push(Token::AppendRedirect);
                         } else {
                             tokens.push(Token::OutputRedirect);
@@ -42,21 +51,12 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
                 }
             }
 
-            '\'' | '"' => {
-                while let Some(ch) = chars.next() {
-                    if ch == c {
-                        break;
-                    }
-                    word.push(ch);
-                }
-
-                if !input.contains(c) {
-                    return Err("unclosed quote".to_string());
-                }
-            }
-
             _ => word.push(c),
         }
+    }
+
+    if quote.is_some() {
+        return Err("unclosed quote".to_string());
     }
 
     if !word.is_empty() {
