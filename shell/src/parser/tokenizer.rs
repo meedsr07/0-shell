@@ -11,7 +11,6 @@ pub enum Token {
 pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
     let mut tokens = Vec::new();
     let mut word = String::new();
-    let mut chars = input.chars().peekable();
     let mut quote = None;
 
     for c in input.chars() {
@@ -41,7 +40,8 @@ pub fn tokenize(input: &str) -> Result<Vec<Token>, String> {
                     '|' => tokens.push(Token::Pipe),
                     '<' => tokens.push(Token::InputRedirect),
                     '>' => {
-                        if chars.peek() == Some(&'>') {
+                        if tokens.last() == Some(&Token::OutputRedirect) {
+                            tokens.pop();
                             tokens.push(Token::AppendRedirect);
                         } else {
                             tokens.push(Token::OutputRedirect);
