@@ -1,0 +1,1 @@
+// Implements output redirection (>).

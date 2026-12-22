@@ -1,0 +1,1 @@
+// Implements input redirection (<).
