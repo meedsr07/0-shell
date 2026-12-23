@@ -39,5 +39,6 @@ fn main() {
                 continue;
             }
         };
+        println!("{:#?}", command);
     }
 }
