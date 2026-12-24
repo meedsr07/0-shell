@@ -4,6 +4,7 @@ name = "shell"
 version = "0.1.0"
 edition = "2021"
 autobins = false
+default-run = "0-shell"
 
 [dependencies]
 # `nix::unistd` is an always-available module, not a Cargo feature.

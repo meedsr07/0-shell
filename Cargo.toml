@@ -1,0 +1,4 @@
+[workspace]
+members = ["shell"]
+default-members = ["shell"]
+resolver = "2"

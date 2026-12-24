@@ -1,2 +1,4 @@
 /shell/target/
 /shell/Cargo.lock
+/target/
+/Cargo.lock
